@@ -1,0 +1,227 @@
+/*************** Reset *********************/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+  color: unset;
+}
+
+img {
+  width: 100%;
+  height: 90%;
+}
+/* HER SLUTTER MENU CSS */
+
+h1 {
+  text-align: center;
+  font-family: "Staatliches", sans-serif;
+}
+
+p {
+  font-family: "Roboto", sans-serif;
+}
+
+a {
+  font-family: "DM Serif Text", serif;
+}
+
+/* HER STARTER VIDEO PÅ INDEX */
+video {
+  max-width: 100%;
+}
+
+/* HER STARTER TILBAGE KNAP */
+.tilbage_knap {
+  background: #111;
+  color: white;
+  padding: 10px;
+  border-radius: 2rem;
+  letter-spacing: 0.02em;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+  display: inline-block;
+  margin: 15px;
+}
+
+.tilbage_knap a:hover {
+  color: #f9c0e0;
+}
+
+.tilbage_knap a:active {
+  color: white;
+}
+/* HER SLUTTER TILBAGE KNAP */
+
+/* HER STARTER OPDAGELSE KNAP */
+.opdagelse_knap {
+  background: #f9c0e0;
+  color: black;
+  padding: 25px;
+  letter-spacing: 0.02em;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+  display: inline-block;
+}
+
+.opdagelse_knap a:hover {
+  color: black;
+}
+
+.opdagelse_knap a:active {
+  color: white;
+}
+
+.favorit_overskrift {
+  text-align: left;
+  grid-column: 2;
+}
+
+.rectangle {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  background-color: #fcd9e7;
+  width: 60vw;
+  height: 360px;
+  margin-bottom: 200px;
+}
+
+/* HER SLUTTER OPDAGELSE KNAP */
+
+/* HER STARTER BILLEDE PRODUKTER PÅ BASE */
+img.img_produkter {
+  max-height: 250px;
+  width: auto;
+  height: auto;
+  display: block;
+  padding: 10px;
+}
+/* HER SLUTTER BILLEDE PRODUKTER PÅ BASE */
+
+/* HER STARTER MENU CSS */
+header {
+  position: sticky;
+  width: 100vw;
+  top: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  justify-content: space-between;
+  align-items: center;
+  padding: 50px;
+  background-image: url("img/menu.webp");
+  box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+  grid-column: 2;
+  width: 100%;
+  text-align: center;
+}
+
+.logo img {
+  height: 65px;
+  width: auto;
+  justify-self: center;
+}
+
+/* HER STARTER HØJRE IKON (HJERTE) */
+.favoritter {
+  grid-column: 3;
+  place-self: center end;
+  img {
+    height: auto;
+    width: 60%;
+  }
+}
+/* HER SLUTTER HØJRE IKON (HJERTE) */
+
+nav {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+}
+
+.menu {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu li {
+  margin-right: 20px;
+}
+
+.menu li:last-child {
+  margin-right: 0;
+}
+
+.menu a {
+  display: block;
+  padding: 10px;
+  color: #333333;
+  text-decoration: none;
+  transition: color 0.3s;
+  text-align: end;
+}
+
+.menu a:hover {
+  color: #f9c0e0;
+}
+
+.menu a:active {
+  color: black;
+}
+/* Her slutter menu */
+/* Her starter base*/
+/* Her slutter base*/
+
+/* Her starter mobil version */
+@media screen and (max-width: 600px) {
+  /* Her starter menu */
+  header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    display: grid;
+    grid-template-columns: auto 1fr auto; /* venstre – midt – højre */
+    grid-template-rows: auto auto; /* række 1: ikon/Logo/hjerte  | række 2: menu */
+    grid-template-areas:
+      "burger   logo   heart"
+      "menu     menu   menu";
+    align-items: center;
+    padding: 12px 14px;
+    gap: 8px 10px; /* rækker/kolonner */
+    background-image: url("img/menu.webp");
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+  }
+
+  .logo {
+    grid-column: 1 / span 2;
+    width: 100%;
+    text-align: center;
+  }
+
+  /* HER STARTER HØJRE IKON (HJERTE) */
+  .favoritter {
+    grid-column: 1 / span 2;
+
+    grid-area: heart;
+    justify-self: end;
+  }
+  /* HER SLUTTER HØJRE IKON (HJERTE) */
+  /* Her starter index */
+  a img.img_produkter {
+    width: auto;
+    height: 90px;
+    display: block;
+    text-align: center;
+  }
+  /* Her slutter index */
+}
